@@ -29,12 +29,7 @@ void find_answer(size_t first_len, size_t second_len, size_t *dp, char *out)
         out_len = 0;
         i = second_len - 1;
         j = first_len - 1;
-        while (out_len != result){
-                if (i == 0 || j == 0){
-                        out[j] = 1;
-                        break;
-                }
-
+        while (i && j && out_len != result){ 
                 mx3 = max_of3(
                                 dp[i * first_len + j - 1],
                                 dp[(i - 1) * first_len + j],
@@ -53,6 +48,15 @@ void find_answer(size_t first_len, size_t second_len, size_t *dp, char *out)
                         i--;
 
         }
+	if (out_len == result)
+		return;	
+
+	while (j--)
+		if (dp[j] < dp[j + 1]){
+			out[j + 1] = 1;
+			return;
+		}
+	out[0] = 1;
 
 }
 

@@ -11,5 +11,5 @@ unsigned mlcg31(unsigned *seed);
 unsigned unix_true_rd(int *success);
 double uniform01(unsigned *seed);
 double dist_fn_weighted(long i, long n);
-
+double dist_fn_uniform(long i, long n);
 #endif

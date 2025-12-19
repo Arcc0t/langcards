@@ -1,5 +1,4 @@
 #include "io.h"
-#include "main_loop.h"
 #include "upper_bound.h"
 #include "rng.h"
 #include "subseq.h"
@@ -107,7 +106,7 @@ void main_loop(size_t n, char **lines, double (*distribution)(long, long))
 		fputs("Answer: ", stdout);
 		fputs_colored(translation, COLOR_BLUE, stdout);
 		fputc('\n', stdout);
-		if (usr[0] != '?'){
+		if (usr[0] && usr[0] != '?'){
 			fputs("Your answer: ", stdout);
 			print_subseq(usr, translation);
 			fputc('\n', stdout);
@@ -116,12 +115,23 @@ void main_loop(size_t n, char **lines, double (*distribution)(long, long))
 	}
 }
 
-int main(void){
+int main(int argc, char **argv){
 	char **lines;
 	size_t n;
-	lines = init_data("../languages/finnish-english.data", &n);
+	size_t i;
+	double (*distribution)(long, long);
+	
+	distribution = dist_fn_uniform;
+	
+	for (i = 1; i < argc; ++i)
+		if (strcmp(argv[i], "-w") == 0){
+			distribution = dist_fn_weighted;
+			break;
+		}
+
+	lines = init_data("../languages/finnish.txt", &n);
 	if (!lines)
 		exit(1);
-	main_loop(n, lines, dist_fn_weighted);
+	main_loop(n, lines, distribution);
 	delete_lines(lines);
 }

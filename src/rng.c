@@ -63,3 +63,8 @@ double dist_fn_weighted(long i, long n)
 	return (2.0 * n + i) * (i + 1.0) / ((n + 1.0) * n);
 }
 
+double dist_fn_uniform(long i, long n)
+{
+	assert(i < n);
+	return (i + 1.0) / n;
+}
