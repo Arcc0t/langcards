@@ -64,7 +64,6 @@ size_t subseq(char *first, char *second, char *out){
 	size_t first_len, second_len;
 	size_t *dp;
 	size_t i, j, result;
-	size_t out_len;
 	first_len = strlen(first);
 	second_len = strlen(second);
 #ifdef DEBUG_MSG

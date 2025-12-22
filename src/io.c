@@ -20,6 +20,8 @@ ioerr fread_str(FILE *file, char *out, size_t n)
 {
 	size_t i;
 	int c;
+
+	c = EOF;
 	memset(out, 0, n);
 	for (i = 0; i < n; ++i){
 		c = fgetc(file);

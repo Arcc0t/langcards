@@ -10,7 +10,7 @@
 #include <sys/stat.h>
 #include <fcntl.h>
 #include <string.h>
-
+#include "main_loop.h"
 char **split_to_lines(char *data, size_t *lines)
 {
 	size_t i;
@@ -115,23 +115,3 @@ void main_loop(size_t n, char **lines, double (*distribution)(long, long))
 	}
 }
 
-int main(int argc, char **argv){
-	char **lines;
-	size_t n;
-	size_t i;
-	double (*distribution)(long, long);
-	
-	distribution = dist_fn_uniform;
-	
-	for (i = 1; i < argc; ++i)
-		if (strcmp(argv[i], "-w") == 0){
-			distribution = dist_fn_weighted;
-			break;
-		}
-
-	lines = init_data("../languages/finnish.txt", &n);
-	if (!lines)
-		exit(1);
-	main_loop(n, lines, distribution);
-	delete_lines(lines);
-}

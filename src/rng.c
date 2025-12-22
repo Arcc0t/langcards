@@ -29,7 +29,7 @@ unsigned mlcg31(unsigned *seed)
 unsigned unix_true_rd(int *success)
 {
 	char buf[sizeof(unsigned)];
-	int fd, count; 
+	int fd; 
 	unsigned result = 0;
 	fd = open("/dev/urandom", O_RDONLY);
 	if (fd < 0){
