@@ -15,4 +15,6 @@ long random_index(long n, unsigned *seed, double (*distribution)(long, long));
 
 void main_loop(size_t n, char **lines, double (*distribution)(long, long));
 
+const char *get_exe_dir(void); /* points to data in static memory */
+
 #endif

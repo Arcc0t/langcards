@@ -1,7 +1,7 @@
 
 COBJ = bin/main.o bin/io.o bin/main_loop.o bin/rng.o bin/subseq.o bin/upper_bound.o
 
-bin/langcards: $(COBJ)
+langcards: $(COBJ)
 	$(CC) $(CFLAGS) -Isrc -static $^ -o $@
 
 bin/%.o: src/%.c

@@ -96,6 +96,7 @@ void main_loop(size_t n, char **lines, double (*distribution)(long, long))
 	ioerr inerr;
 	seed = unix_true_rd(NULL);
 	while (1){
+		/*TODO: get rid of these horrible sscanfs and handle input normally */
 		index = random_index(n, &seed, distribution);
 		sscanf(lines[index], "%127s %127s", original, translation);
 		fputs_colored(original, COLOR_YELLOW, stdout);
@@ -115,3 +116,23 @@ void main_loop(size_t n, char **lines, double (*distribution)(long, long))
 	}
 }
 
+const char *get_exe_dir(void)
+{
+	enum {BUFSIZE = 512};
+	static char buffer[BUFSIZE];
+	ssize_t bytes_got;
+	char *last_slash;
+
+	bytes_got = readlink("/proc/self/exe", buffer, BUFSIZE);
+	if (bytes_got == -1)
+		return NULL;
+	last_slash = strrchr(buffer, '/');
+	if (!last_slash)
+		return buffer;
+
+	*(last_slash + 1) = '\0';
+
+	return buffer;
+	
+	
+}
