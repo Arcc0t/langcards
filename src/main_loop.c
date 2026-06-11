@@ -126,6 +126,7 @@ const char *get_exe_dir(void)
 	bytes_got = readlink("/proc/self/exe", buffer, BUFSIZE);
 	if (bytes_got == -1)
 		return NULL;
+	buffer[bytes_got] = '\0';
 	last_slash = strrchr(buffer, '/');
 	if (!last_slash)
 		return buffer;
